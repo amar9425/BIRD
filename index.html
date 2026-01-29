@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Gaurav 🎉</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffdde1, #ee9ca7, #ff6f91);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* Floating background circles */
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    .circle1 { width: 300px; height: 300px; background: #ffd1dc; top: -80px; left: -80px; }
+    .circle2 { width: 250px; height: 250px; background: #c1f0f6; bottom: -60px; right: -60px; animation-delay: 2s; }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(40px); }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 25px;
+      padding: 45px 35px;
+      text-align: center;
+      width: 90%;
+      max-width: 460px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      animation: zoomIn 1s ease;
+      z-index: 2;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffd86f, #ff9f1c);
+      color: #5a2d00;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      opacity: 0.95;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ffffff, #ffe6ec);
+      color: #ff4d6d;
+      border: none;
+      padding: 14px 34px;
+      border-radius: 40px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.25);
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-circle circle1"></div>
+  <div class="bg-circle circle2"></div>
+
+  <div class="card">
+    <div class="badge">🎉 Birthday Special</div>
+    <h1>Happy Birthday 🎂</h1>
+    <h2 id="name">Gaurav</h2>
+    <p id="message">
+      Today is all about you ✨<br>
+      May your life be filled with success, smiles, and endless happiness.
+      Keep shining and achieving bigger dreams every year 💖
+    </p>
+    <button onclick="surprise()">Tap for Surprise 🎁</button>
+    <footer>— With lots of love, from your brother 💙</footer>
+  </div>
+
+  <script>
+    // Read dynamic data from URL
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    const msg = params.get('msg');
+
+    if (name) {
+      document.getElementById('name').innerText = name;
+    }
+
+    if (msg) {
+      document.getElementById('message').innerHTML = msg.replace(/\+/g, ' ');
+    }
+
+    function surprise() {
+      alert(`🎉 Surprise ${name || 'Gaurav'}! You are truly special 💙🎉`);
+      createConfetti();
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.animationDuration = 2 + Math.random() * 4 + 's';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
